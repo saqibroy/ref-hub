@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferComparison from '../../components/OfferComparison.astro';
+import offers from '../../data/offers.json';
+
+type Offer = {
+  id: string;
+  name: string;
+  category: 'banking' | 'crypto' | 'broker';
+  logo: string;
+  bonusAmount: string;
+  bonusDescription: string;
+};
+---
+
+<BaseLayout title="Banking Bonuses | Ref Hub" description="Compare curated banking referral bonuses and account offers.">
+  <a slot="nav" href="/" class="transition hover:text-teal-700">Home</a>
+  <a slot="nav" href="/banking-bonuses" class="text-ink">Banking Bonuses</a>
+  <a slot="nav" href="/broker-bonuses" class="transition hover:text-teal-700">Broker Bonuses</a>
+
+  <section class="border-b border-line bg-paper">
+    <div class="mx-auto max-w-6xl px-4 py-12 lg:py-16">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">Banking bonuses</p>
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 class="font-heading text-4xl font-bold tracking-normal text-ink sm:text-5xl">Compare banking offers</h1>
+          <p class="mt-4 max-w-2xl text-base leading-7 text-muted">
+            Browse banking-category referral offers and sort by displayed bonus amount.
+          </p>
+        </div>
+        <button
+          id="sort-bonus"
+          type="button"
+          class="w-fit rounded-md border border-line bg-cream px-4 py-3 text-sm font-bold text-ink transition hover:border-teal-700 hover:text-teal-700"
+          data-direction="desc"
+        >
+          Sort bonus high to low
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <OfferComparison offers={offers as Offer[]} initialCategory="banking" />
+</BaseLayout>

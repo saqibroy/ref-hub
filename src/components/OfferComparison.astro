@@ -1,0 +1,162 @@
+---
+type Offer = {
+  id: string;
+  name: string;
+  category: 'banking' | 'crypto' | 'broker';
+  logo: string;
+  bonusAmount: string;
+  bonusDescription: string;
+};
+
+interface Props {
+  offers: Offer[];
+  initialCategory?: 'all' | Offer['category'];
+}
+
+const { offers, initialCategory = 'all' } = Astro.props;
+
+const categories = [
+  { label: 'All', value: 'all' },
+  { label: 'Banking', value: 'banking' },
+  { label: 'Broker', value: 'broker' },
+  { label: 'Crypto', value: 'crypto' },
+];
+
+const getBonusValue = (bonusAmount: string) => {
+  const numericValue = Number.parseFloat(bonusAmount.replace(/[^0-9.,-]/g, '').replace(',', '.'));
+  return Number.isFinite(numericValue) ? numericValue : 0;
+};
+---
+
+<section class="bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Offer categories">
+        {
+          categories.map((category) => (
+            <button
+              type="button"
+              class:list={[
+                'category-filter rounded-md border px-4 py-2 text-sm font-bold transition',
+                category.value === initialCategory
+                  ? 'border-teal-700 bg-teal-700 text-white'
+                  : 'border-line bg-paper text-muted hover:border-teal-700 hover:text-teal-700',
+              ]}
+              data-category={category.value}
+              aria-pressed={category.value === initialCategory ? 'true' : 'false'}
+            >
+              {category.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <button
+        id="sort-bonus"
+        type="button"
+        class="w-fit rounded-md border border-line bg-cream px-4 py-3 text-sm font-bold text-ink transition hover:border-teal-700 hover:text-teal-700"
+        data-direction="desc"
+      >
+        Sort bonus high to low
+      </button>
+    </div>
+
+    <div id="offers-grid" class="grid gap-4" data-active-category={initialCategory}>
+      {offers.map((offer) => (
+        <article
+          class:list={[
+            'offer-row grid gap-5 border border-line bg-paper p-5 shadow-soft md:grid-cols-[72px_1fr_120px_160px_140px] md:items-center',
+            initialCategory !== 'all' && offer.category !== initialCategory ? 'hidden' : '',
+          ]}
+          data-category={offer.category}
+          data-bonus={getBonusValue(offer.bonusAmount)}
+        >
+          <img src={offer.logo} alt={`${offer.name} logo`} class="h-16 w-16 rounded-md border border-line bg-cream object-contain p-3" />
+          <div>
+            <h2 class="font-heading text-xl font-bold text-ink">{offer.name}</h2>
+            <p class="mt-2 text-sm leading-6 text-muted">{offer.bonusDescription}</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-muted">Category</p>
+            <p class="mt-1 text-sm font-bold capitalize text-ink">{offer.category}</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-muted">Bonus</p>
+            <p class="mt-1 font-heading text-2xl font-bold text-ink">{offer.bonusAmount}</p>
+          </div>
+          <a
+            href={`/offers/${offer.id}`}
+            class="rounded-md bg-teal-700 px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-teal-900"
+          >
+            View Details
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p id="empty-offers" class="mt-6 hidden border border-line bg-paper p-5 text-sm font-semibold text-muted">
+      No offers in this category yet.
+    </p>
+  </div>
+</section>
+
+<script>
+  const sortButton = document.querySelector('#sort-bonus');
+  const offersGrid = document.querySelector('#offers-grid');
+  const emptyState = document.querySelector('#empty-offers');
+  const categoryButtons = Array.from(document.querySelectorAll('.category-filter'));
+
+  const updateVisibleRows = (category) => {
+    if (!offersGrid) return;
+
+    offersGrid.setAttribute('data-active-category', category);
+
+    const rows = Array.from(offersGrid.querySelectorAll('.offer-row'));
+    let visibleCount = 0;
+
+    rows.forEach((row) => {
+      const shouldShow = category === 'all' || row.getAttribute('data-category') === category;
+      row.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) visibleCount += 1;
+    });
+
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+
+    categoryButtons.forEach((button) => {
+      const isActive = button.getAttribute('data-category') === category;
+      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      button.classList.toggle('border-teal-700', isActive);
+      button.classList.toggle('bg-teal-700', isActive);
+      button.classList.toggle('text-white', isActive);
+      button.classList.toggle('border-line', !isActive);
+      button.classList.toggle('bg-paper', !isActive);
+      button.classList.toggle('text-muted', !isActive);
+    });
+  };
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      updateVisibleRows(button.getAttribute('data-category') ?? 'all');
+    });
+  });
+
+  sortButton?.addEventListener('click', () => {
+    if (!offersGrid) return;
+
+    const currentDirection = sortButton.getAttribute('data-direction') === 'asc' ? 'asc' : 'desc';
+    const nextDirection = currentDirection === 'asc' ? 'desc' : 'asc';
+    const rows = Array.from(offersGrid.querySelectorAll('.offer-row'));
+
+    rows
+      .sort((a, b) => {
+        const aBonus = Number(a.getAttribute('data-bonus') ?? 0);
+        const bBonus = Number(b.getAttribute('data-bonus') ?? 0);
+
+        return currentDirection === 'asc' ? aBonus - bBonus : bBonus - aBonus;
+      })
+      .forEach((row) => offersGrid.append(row));
+
+    sortButton.setAttribute('data-direction', nextDirection);
+    sortButton.textContent = nextDirection === 'asc' ? 'Sort bonus low to high' : 'Sort bonus high to low';
+  });
+</script>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "n26",
+    "name": "N26",
+    "category": "banking",
+    "logo": "/logos/n26.svg",
+    "bonusAmount": "€50",
+    "bonusDescription": "Placeholder referral bonus for opening an eligible N26 account through a referral link.",
+    "requirements": [
+      "Open a new eligible N26 account.",
+      "Complete identity verification.",
+      "Make qualifying card transactions within the promotional period."
+    ],
+    "affiliateLink": "https://example.com/ref/n26",
+    "lastVerified": "2026-06-14",
+    "officialProgram": true
+  },
+  {
+    "id": "trade-republic",
+    "name": "Trade Republic",
+    "category": "broker",
+    "logo": "/logos/trade-republic.svg",
+    "bonusAmount": "€25",
+    "bonusDescription": "Placeholder referral reward for creating an eligible Trade Republic account and completing qualifying activity.",
+    "requirements": [
+      "Register as a new Trade Republic customer.",
+      "Complete account verification.",
+      "Meet the current qualifying investment or deposit requirement."
+    ],
+    "affiliateLink": "https://example.com/ref/trade-republic",
+    "lastVerified": "2026-06-14",
+    "officialProgram": true
+  }
+]

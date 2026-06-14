@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Trade Republic placeholder logo</title>
+  <rect width="120" height="120" rx="16" fill="#f8e7b4"/>
+  <text x="60" y="57" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#181612">TR</text>
+  <path d="M34 75h52" stroke="#0b615b" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<header class="border-b border-line/80 bg-paper/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
+    <a href="/" class="font-heading text-lg font-bold tracking-normal text-ink">Ref Hub</a>
+    <nav class="flex items-center gap-5 text-sm font-semibold text-muted" aria-label="Primary">
+      <slot name="nav">
+        <a class="transition hover:text-teal-700" href="/">Home</a>
+        <a class="transition hover:text-teal-700" href="/banking-bonuses">Banking</a>
+        <a class="transition hover:text-teal-700" href="/broker-bonuses">Broker</a>
+        <a class="transition hover:text-teal-700" href="/about">About</a>
+      </slot>
+    </nav>
+  </div>
+</header>
