@@ -65,13 +65,15 @@ const getBonusValue = (bonusAmount: string) => {
       {offers.map((offer) => (
         <article
           class:list={[
-            'offer-row grid gap-5 border border-line bg-paper p-5 shadow-soft md:grid-cols-[72px_1fr_120px_160px_140px] md:items-center',
+            'offer-row grid gap-5 border border-line bg-paper p-5 shadow-soft md:grid-cols-[176px_1fr_120px_160px_140px] md:items-center',
             initialCategory !== 'all' && offer.category !== initialCategory ? 'hidden' : '',
           ]}
           data-category={offer.category}
           data-bonus={getBonusValue(offer.bonusAmount)}
         >
-          <img src={offer.logo} alt={`${offer.name} logo`} class="h-16 w-16 rounded-md border border-line bg-cream object-contain p-3" />
+          <div class="flex h-16 w-44 items-center rounded-md border border-line bg-cream px-3">
+            <img src={offer.logo} alt={`${offer.name} logo`} class="max-h-10 w-full object-contain" />
+          </div>
           <div>
             <h2 class="font-heading text-xl font-bold text-ink">{offer.name}</h2>
             <p class="mt-2 text-sm leading-6 text-muted">{offer.bonusDescription}</p>

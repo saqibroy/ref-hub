@@ -23,12 +23,54 @@ export function getStaticPaths() {
 }
 
 const { offer } = Astro.props as { offer: Offer };
+
+const summarizeDescription = (description: string, maxLength = 158) => {
+  if (description.length <= maxLength) return description;
+
+  const shortened = description.slice(0, maxLength - 1);
+  const lastSpace = shortened.lastIndexOf(' ');
+  return `${shortened.slice(0, lastSpace > 120 ? lastSpace : maxLength - 1).trim()}.`;
+};
+
+const pageTitle = `${offer.name} Referral Bonus 2026: ${offer.bonusAmount} - How to Claim`;
+const pageDescription = summarizeDescription(offer.bonusDescription);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `What is the ${offer.name} referral bonus?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${offer.bonusAmount}. ${offer.bonusDescription}`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Who is eligible for the ${offer.name} bonus?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: offer.requirements.join(' '),
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `How do I claim the ${offer.name} referral bonus?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Use the referral offer link, complete account opening and verification, then satisfy the current qualifying requirements: ${offer.requirements.join(' ')}`,
+      },
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${offer.name} Referral Offer | Ref Hub`} description={offer.bonusDescription}>
+<BaseLayout title={pageTitle} description={pageDescription}>
   <a slot="nav" href="/" class="transition hover:text-teal-700">Home</a>
   <a slot="nav" href="/banking-bonuses" class="transition hover:text-teal-700">Banking Bonuses</a>
   <a slot="nav" href="/broker-bonuses" class="transition hover:text-teal-700">Broker Bonuses</a>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="border-b border-line bg-paper">
     <div class="mx-auto max-w-6xl px-4 py-12 lg:py-16">
@@ -39,7 +81,9 @@ const { offer } = Astro.props as { offer: Offer };
       <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
         <article class="border border-line bg-white p-6 shadow-soft sm:p-8">
           <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <img src={offer.logo} alt={`${offer.name} logo`} class="h-16 w-16 rounded-md border border-line bg-cream object-contain p-3" />
+            <div class="flex h-16 w-44 items-center rounded-md border border-line bg-cream px-3">
+              <img src={offer.logo} alt={`${offer.name} logo`} class="max-h-10 w-full object-contain" />
+            </div>
             <div>
               <p class="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">{offer.category}</p>
               <h1 class="mt-2 font-heading text-4xl font-bold tracking-normal text-ink">{offer.name}</h1>

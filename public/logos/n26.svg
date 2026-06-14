@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
-  <title id="title">N26 placeholder logo</title>
-  <rect width="120" height="120" rx="16" fill="#e9f6f3"/>
-  <text x="60" y="70" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#094f4a">N26</text>
+<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="N26">
+  <rect width="120" height="40" rx="6" fill="#1A3535"/>
+  <text x="60" y="26" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">N26</text>
 </svg>

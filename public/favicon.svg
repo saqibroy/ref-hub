@@ -1,0 +1,5 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ref Hub">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#094F4A"/>
+  <path d="M20 42V22h14c5 0 8 3 8 7 0 3-2 5-4 6l6 7H33l-5-6h-1v6h-7Zm7-12h6c1 0 2-1 2-2s-1-2-2-2h-6v4Z" fill="#FAF7F0"/>
+  <circle cx="45" cy="20" r="5" fill="#D69E2E"/>
+</svg>

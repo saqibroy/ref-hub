@@ -70,7 +70,7 @@ Offer data lives in `src/data/offers.json`. Each entry uses:
 
 ## Configuration
 
-The site URL is currently set to `https://example.com` in `astro.config.mjs`. Update it before deploying so canonical URLs, robots.txt, and sitemap output match the production domain.
+Set `PUBLIC_SITE_URL` in `.env` for local development and in your hosting provider's environment variables for deployments. This value controls canonical URLs, robots.txt, and sitemap output.
 
 ## Notes
 

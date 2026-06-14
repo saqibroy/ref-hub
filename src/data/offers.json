@@ -4,31 +4,53 @@
     "name": "N26",
     "category": "banking",
     "logo": "/logos/n26.svg",
-    "bonusAmount": "€50",
-    "bonusDescription": "Placeholder referral bonus for opening an eligible N26 account through a referral link.",
+    "bonusAmount": "Up to €35",
+    "bonusDescription": "N26 offers a free mobile bank account with a German IBAN. Through the in-app 'Invite Friends' programme, new customers who sign up via a referral link and complete a qualifying card transaction (minimum €5, ATM withdrawals and top-ups don't count) can receive a cash bonus, with reported amounts commonly ranging up to €35 depending on the current campaign. If you choose a paid plan (Smart, You, or Metal), you generally need to stay subscribed for at least 3 months to qualify.",
     "requirements": [
-      "Open a new eligible N26 account.",
-      "Complete identity verification.",
-      "Make qualifying card transactions within the promotional period."
+      "Must be 18+ and a new N26 customer",
+      "Available in Germany and most EU/EEA countries plus Switzerland, Norway, etc.",
+      "Complete identity verification (video call or photo ID)",
+      "Make at least one card transaction of €5 or more within the qualifying period",
+      "If on a paid plan (Smart/You/Metal), maintain subscription for ~3 months"
     ],
-    "affiliateLink": "https://example.com/ref/n26",
+    "affiliateLink": "https://n26.com/en-eu/invite-friends",
     "lastVerified": "2026-06-14",
-    "officialProgram": true
+    "officialProgram": false
   },
   {
     "id": "trade-republic",
     "name": "Trade Republic",
     "category": "broker",
     "logo": "/logos/trade-republic.svg",
-    "bonusAmount": "€25",
-    "bonusDescription": "Placeholder referral reward for creating an eligible Trade Republic account and completing qualifying activity.",
+    "bonusAmount": "Free stock (€5-€200) + referrer gets €10",
+    "bonusDescription": "Trade Republic is a commission-free German broker offering stocks, ETFs, savings plans, and a cash account. Existing customers can invite friends via a personal referral link found in the app's 'Wealth' tab. New customers who sign up via a valid referral link and complete the required onboarding/investment steps receive a randomly allocated free stock or fractional share, typically valued between €5 and €200. The referring existing customer receives a €10 cash bonus per successful referral, up to a maximum of 40 referrals. Note: Trade Republic's own terms state referral links are for personal, non-commercial sharing only and may not be distributed publicly on forums or coupon sites.",
     "requirements": [
-      "Register as a new Trade Republic customer.",
-      "Complete account verification.",
-      "Meet the current qualifying investment or deposit requirement."
+      "New customer must be a different natural person, of legal age, from the referrer",
+      "Sign up using a valid personal referral link/code",
+      "Complete account opening and identity verification (KYC)",
+      "Complete the qualifying investment step specified in the app at time of signup",
+      "Free stock value is randomly assigned (€5-€200 range reported)"
     ],
-    "affiliateLink": "https://example.com/ref/trade-republic",
+    "affiliateLink": "https://traderepublic.com/",
     "lastVerified": "2026-06-14",
-    "officialProgram": true
+    "officialProgram": false
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut",
+    "category": "banking",
+    "logo": "/logos/revolut.svg",
+    "bonusAmount": "Up to €30 + 3 months Premium free",
+    "bonusDescription": "Revolut is a multi-currency digital banking app offering free EUR/foreign currency accounts, cards, and tiered Premium/Metal plans. Sign-up promotions vary by country and change frequently, but commonly include a cash welcome reward (recently reported around €10-€30 for German residents) after opening an account and meeting a minimum spend within a set period (e.g. spend €0.01-€20 within one month). Separate ongoing referral campaigns let existing users invite friends for additional rewards (commonly €10-€60 per successful referral), and some promotions include a free 3-month trial of the Premium plan. Always check the current offer directly in the Revolut app, as terms and amounts are updated regularly.",
+    "requirements": [
+      "Must be 18+ and a new Revolut customer",
+      "Available for residents of Germany and most EU/EEA countries, UK, etc.",
+      "Open a personal Revolut account and complete verification",
+      "Make a minimum qualifying spend within the promotional period (amount varies by current campaign)",
+      "Some promotions require upgrading to Premium within 72 hours of account opening"
+    ],
+    "affiliateLink": "https://www.revolut.com/",
+    "lastVerified": "2026-06-14",
+    "officialProgram": false
   }
 ]
